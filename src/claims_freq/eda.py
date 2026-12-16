@@ -1,4 +1,5 @@
 """Exploratory analysis for claim frequency. Run: uv run python -m claims_freq.eda"""
+
 from pathlib import Path
 
 import matplotlib
@@ -33,7 +34,7 @@ def main() -> None:
     print("\nExposure:\n", raw["Exposure"].describe().round(3))
     print("Policies with exposure > 1 (capped):", (raw["Exposure"] > 1).sum())
     overall = df["ClaimNb"].sum() / df["Exposure"].sum()
-    print("\nPortfolio frequency (claims per policy-year): {:.4f}".format(overall))
+    print(f"\nPortfolio frequency (claims per policy-year): {overall:.4f}")
     print("Naive mean of ClaimNb/Exposure (WRONG way): {:.4f}".format(df["Frequency"].mean()))
 
     df["DrivAgeBand"] = pd.cut(df["DrivAge"], [17, 21, 25, 30, 40, 50, 60, 70, 100])
@@ -43,7 +44,7 @@ def main() -> None:
 
     factors = ["DrivAgeBand", "BMBand", "VehPowerCap", "Area", "DensityDecile", "VehGas"]
     fig, axes = plt.subplots(2, 3, figsize=(15, 8))
-    for ax, col in zip(axes.flat, factors):
+    for ax, col in zip(axes.flat, factors, strict=False):
         t = freq_by(df, col)
         print(f"\nFrequency by {col}:\n", t.round(4))
         ax.bar(t.index.astype(str), t["frequency"], color="#3b6ea5")

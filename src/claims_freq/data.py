@@ -1,4 +1,5 @@
 """Load the French Motor TPL frequency dataset (freMTPL2freq, OpenML id 41214)."""
+
 from pathlib import Path
 
 import pandas as pd
