@@ -1,0 +1,5 @@
+model,train_deviance,test_deviance,test_D2,test_claims_ratio,train_seconds
+Constant mean,0.625886,0.621875,0.0,1.004643,0.021961
+Poisson GLM,0.593695,0.590225,0.050893,1.003097,3.615776
+HistGradientBoosting,0.553972,0.570151,0.083173,1.00942,2.316016
+LightGBM (tuned),0.499045,0.564109,0.092889,1.00481,13.104259

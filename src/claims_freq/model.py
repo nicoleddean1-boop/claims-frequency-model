@@ -11,6 +11,7 @@ set-up.
 import time
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Protocol
 
 import numpy as np
 import pandas as pd
@@ -26,12 +27,18 @@ REPORTS = Path(__file__).resolve().parents[2] / "reports"
 GLM_ALPHA = 1e-4  # tiny ridge penalty: keeps the one-hot fit stable, barely shrinks anything
 
 
+class Predictor(Protocol):
+    """Anything that maps a raw policy table to predicted frequencies."""
+
+    def predict(self, X: pd.DataFrame) -> np.ndarray: ...
+
+
 @dataclass
 class FitResult:
     """A fitted model plus how long it took to train."""
 
     name: str
-    model: Pipeline | DummyRegressor
+    model: Predictor
     train_seconds: float
 
 
