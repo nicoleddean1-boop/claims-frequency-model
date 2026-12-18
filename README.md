@@ -19,6 +19,3 @@ uv run pytest
 - Area and Density carry the same signal (frequency rises with urban density).
 
 ![Frequency by factor](reports/figures/frequency_by_factor.png)
-
-## Status
-Day 1: scaffold, data loader, EDA. Next: Poisson GLM baseline and evaluation module.
