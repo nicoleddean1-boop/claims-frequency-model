@@ -1,0 +1,3 @@
+model,train_deviance,test_deviance,test_D2,test_claims_ratio,train_seconds
+Constant mean,0.625886,0.621875,0.0,1.004643,0.024396
+Poisson GLM,0.593695,0.590225,0.050893,1.003097,3.685269
