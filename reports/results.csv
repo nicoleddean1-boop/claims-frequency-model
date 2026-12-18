@@ -1,0 +1,5 @@
+model,train_deviance,test_deviance,test_D2,test_gini,claims_ratio,top_decile_obs_over_pred,max_decile_error,train_seconds,test_deviance_lo,test_deviance_hi,deviance_gain_vs_Poisson GLM_lo,deviance_gain_vs_Poisson GLM_hi,gini_lo,gini_hi
+Constant mean,0.625886,0.621875,0.0,0.005292,1.004643,0.991709,0.062474,0.028171,,,,,,
+Poisson GLM,0.593695,0.590225,0.050893,0.278589,1.003097,0.999957,0.083422,4.03599,0.581257,0.600832,0.0,0.0,0.26575,0.291872
+HistGradientBoosting,0.553972,0.570151,0.083173,0.333483,1.00942,1.024445,0.082041,2.499244,0.561936,0.581428,0.017625,0.022481,0.319951,0.343887
+LightGBM (tuned),0.499045,0.564109,0.092889,0.349098,1.00481,1.003396,0.053736,14.332226,0.556241,0.574821,0.023576,0.028412,0.335873,0.359789

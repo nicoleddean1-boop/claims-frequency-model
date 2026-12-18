@@ -1,7 +1,7 @@
 """Phase 3: gradient-boosted trees with a Poisson loss.
 
 Run:
-    uv run python -m claims_freq.gbm --tune      # Optuna search, writes reports/lgbm_best_params.json
+    uv run python -m claims_freq.gbm --tune   # Optuna search -> reports/lgbm_best_params.json
     uv run python -m claims_freq.gbm             # fit all models with the saved params, compare
 
 Trees do not need one-hot encoding, bands or logs: they split on raw values and on categories
@@ -16,8 +16,8 @@ from pathlib import Path
 import lightgbm as lgb
 import numpy as np
 import optuna
-from optuna.distributions import FloatDistribution, IntDistribution
 import pandas as pd
+from optuna.distributions import FloatDistribution, IntDistribution
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.model_selection import train_test_split
 
@@ -103,7 +103,7 @@ def make_lgbm(params: dict, n_estimators: int = MAX_ROUNDS) -> lgb.LGBMRegressor
 def fit_lgbm_early_stopped(
     params: dict, fit: pd.DataFrame, valid: pd.DataFrame, max_rounds: int = MAX_ROUNDS
 ) -> tuple[lgb.LGBMRegressor, float]:
-    """Fit on `fit`, stop when validation Poisson deviance stops improving; return model, deviance."""
+    """Fit on `fit` until validation deviance stops improving; return model and that deviance."""
     model = make_lgbm(params, n_estimators=max_rounds)
     model.fit(
         to_tree_frame(fit),
