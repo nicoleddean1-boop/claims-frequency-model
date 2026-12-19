@@ -1,0 +1,10 @@
+,mean_abs_shap
+BonusMalus,0.2718
+VehAge,0.1741
+DrivAge,0.133
+Region,0.0725
+VehPower,0.0702
+Density,0.0687
+VehBrand,0.0677
+VehGas,0.0311
+Area,0.0261

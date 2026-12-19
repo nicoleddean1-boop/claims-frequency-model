@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from claims-freq!")
+"""Claim-frequency modelling on freMTPL2freq."""

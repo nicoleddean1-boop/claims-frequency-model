@@ -50,22 +50,27 @@ def fit_dummy(train: pd.DataFrame) -> FitResult:
     return FitResult("Constant mean", model, time.perf_counter() - start)
 
 
-def make_glm(alpha: float = GLM_ALPHA) -> Pipeline:
+def make_glm(alpha: float = GLM_ALPHA, drop: tuple[str, ...] = ()) -> Pipeline:
     """Preprocessing + Poisson GLM with log link."""
     glm = PoissonRegressor(alpha=alpha, solver="newton-cholesky", max_iter=300)
-    return make_pipeline(make_glm_preprocessor(), glm)
+    return make_pipeline(make_glm_preprocessor(drop), glm)
 
 
-def fit_glm(train: pd.DataFrame, alpha: float = GLM_ALPHA) -> FitResult:
+def fit_glm(
+    train: pd.DataFrame,
+    alpha: float = GLM_ALPHA,
+    drop: tuple[str, ...] = (),
+    name: str = "Poisson GLM",
+) -> FitResult:
     """Fit the Poisson GLM on frequency, weighting each policy by its exposure."""
-    model = make_glm(alpha)
+    model = make_glm(alpha, drop)
     start = time.perf_counter()
     model.fit(
         train[RAW_FEATURES],
         train["Frequency"],
         poissonregressor__sample_weight=train["Exposure"],
     )
-    return FitResult("Poisson GLM", model, time.perf_counter() - start)
+    return FitResult(name, model, time.perf_counter() - start)
 
 
 def glm_relativities(model: Pipeline) -> pd.Series:

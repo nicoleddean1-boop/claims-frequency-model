@@ -1,0 +1,9 @@
+feature,partner,strength
+VehGas,VehAge,19.365
+BonusMalus,VehAge,18.229
+Region,DrivAge,15.958
+VehPower,VehAge,14.488
+DrivAge,BonusMalus,13.706
+DrivAge,VehAge,13.248
+Area,DrivAge,11.432
+VehAge,VehGas,11.014

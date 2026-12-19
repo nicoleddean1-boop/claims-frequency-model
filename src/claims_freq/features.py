@@ -53,12 +53,23 @@ def add_derived(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def make_glm_preprocessor() -> Pipeline:
-    """Raw policy columns -> numeric design matrix (one-hot categoricals + scaled numerics)."""
+# Which GLM design columns come from which raw column (used to drop a raw feature).
+DERIVED_FROM = {"VehPower": "VehPowerCap", "DrivAge": "DrivAgeBand", "VehAge": "VehAgeBand",
+                "BonusMalus": "BonusMalusCap", "Density": "LogDensity"}  # fmt: skip
+
+
+def make_glm_preprocessor(drop: tuple[str, ...] = ()) -> Pipeline:
+    """Raw policy columns -> numeric design matrix (one-hot categoricals + scaled numerics).
+
+    `drop` lists raw features to leave out (e.g. ("Region",) for the fairness ablation).
+    """
+    dropped = {DERIVED_FROM.get(c, c) for c in drop}
+    categorical = [c for c in CATEGORICAL if c not in dropped]
+    numeric = [c for c in NUMERIC if c not in dropped]
     columns = ColumnTransformer(
         [
-            ("onehot", OneHotEncoder(handle_unknown="ignore", sparse_output=False), CATEGORICAL),
-            ("scale", StandardScaler(), NUMERIC),
+            ("onehot", OneHotEncoder(handle_unknown="ignore", sparse_output=False), categorical),
+            ("scale", StandardScaler(), numeric),
         ],
         verbose_feature_names_out=True,
     )

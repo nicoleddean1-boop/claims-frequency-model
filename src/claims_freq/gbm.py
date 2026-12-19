@@ -44,27 +44,35 @@ CATEGORIES = {
 }  # fmt: skip
 
 
-def to_tree_frame(df: pd.DataFrame) -> pd.DataFrame:
+def to_tree_frame(df: pd.DataFrame, features: list[str] | None = None) -> pd.DataFrame:
     """Raw features with text columns as fixed-level categoricals (unknown levels become NaN)."""
-    out = df[RAW_FEATURES].copy()
-    out["VehGas"] = out["VehGas"].astype(str).str.strip("'")
+    out = df[features or RAW_FEATURES].copy()
+    if "VehGas" in out:
+        out["VehGas"] = out["VehGas"].astype(str).str.strip("'")
     for col, levels in CATEGORIES.items():
-        values = out[col].astype(str)
-        out[col] = pd.Categorical(values.where(values.isin(levels)), categories=levels)
+        if col in out:
+            values = out[col].astype(str)
+            out[col] = pd.Categorical(values.where(values.isin(levels)), categories=levels)
     for col in ["VehPower", "VehAge", "DrivAge", "BonusMalus", "Density"]:
-        out[col] = out[col].astype(float)
+        if col in out:
+            out[col] = out[col].astype(float)
     return out
 
 
 class TreeModel:
     """Wraps a tree regressor so it accepts the raw policy table, like the GLM pipeline does."""
 
-    def __init__(self, model: HistGradientBoostingRegressor | lgb.LGBMRegressor) -> None:
+    def __init__(
+        self,
+        model: HistGradientBoostingRegressor | lgb.LGBMRegressor,
+        features: list[str] | None = None,
+    ) -> None:
         self.model = model
+        self.features = features or RAW_FEATURES
 
     def predict(self, df: pd.DataFrame) -> np.ndarray:
         """Predicted claim frequency (claims per policy-year)."""
-        return self.model.predict(to_tree_frame(df))
+        return self.model.predict(to_tree_frame(df, self.features))
 
 
 def fit_hgb(train: pd.DataFrame) -> FitResult:
@@ -186,13 +194,19 @@ def load_params(path: Path = PARAMS_FILE) -> dict:
     return json.loads(path.read_text())
 
 
-def fit_lgbm(train: pd.DataFrame, params: dict) -> FitResult:
+def fit_lgbm(
+    train: pd.DataFrame,
+    params: dict,
+    features: list[str] | None = None,
+    name: str = "LightGBM (tuned)",
+) -> FitResult:
     """Refit LightGBM on the whole training set with the tuned params and tree count."""
     params = dict(params)
+    features = features or RAW_FEATURES
     model = make_lgbm(params, n_estimators=params.pop("n_estimators"))
     start = time.perf_counter()
-    model.fit(to_tree_frame(train), train["Frequency"], sample_weight=train["Exposure"])
-    return FitResult("LightGBM (tuned)", TreeModel(model), time.perf_counter() - start)
+    model.fit(to_tree_frame(train, features), train["Frequency"], sample_weight=train["Exposure"])
+    return FitResult(name, TreeModel(model, features), time.perf_counter() - start)
 
 
 def main() -> None:

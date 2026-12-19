@@ -1,0 +1,7 @@
+model,variant,test_deviance,test_gini,claims_ratio,gini_change,deviance_change
+LightGBM (tuned),all features,0.564109,0.349098,1.00481,0.0,0.0
+LightGBM (tuned),without Region,0.568434,0.333457,1.003155,-0.015641,0.004325
+LightGBM (tuned),"without Region, Area, Density",0.573894,0.315625,1.001208,-0.033473,0.009785
+Poisson GLM,all features,0.590225,0.278589,1.003097,0.0,0.0
+Poisson GLM,without Region,0.590475,0.274302,1.002985,-0.004287,0.00025
+Poisson GLM,"without Region, Area, Density",0.590771,0.27177,1.002775,-0.006819,0.000546

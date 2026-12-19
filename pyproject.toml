@@ -1,7 +1,7 @@
 [project]
 name = "claims-freq"
 version = "0.1.0"
-description = "Add your description here"
+description = "Motor insurance claim-frequency models: Poisson GLM vs gradient boosting, with a subsampling study"
 readme = "README.md"
 authors = [
     { name = "Claude", email = "noreply@anthropic.com" }
@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.scripts]
-claims-freq = "claims_freq:main"
+claims-freq = "claims_freq.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.11.32,<0.12.0"]
