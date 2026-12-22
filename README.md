@@ -90,6 +90,24 @@ There is one fixed random split, 75% train (508,509) and 25% test (169,504), wit
 - See [MODEL_CARD.md](MODEL_CARD.md) for discussion.
 
 ## How to run
+
+### First-time setup on a Mac
+Tested on an Apple-silicon iMac.
+1. **Install uv:**
+   ```zsh
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   source $HOME/.local/bin/env
+   ```
+2. **Install libomp** (the OpenMP runtime LightGBM needs on macOS). Without it, the tests fail
+   with `Library not loaded: @rpath/libomp.dylib`. This needs [Homebrew](https://brew.sh); then:
+   ```zsh
+   brew install libomp
+   ```
+3. **Get the code.** Either `git clone` (requires git, from Apple's Command Line Tools, and a
+   GitHub login for this private repo), or on GitHub click **Code → Download ZIP**, unzip it,
+   and `cd ~/Downloads/claims-frequency-model-main`.
+
+### Commands
 ```bash
 uv sync                                     # install (Python 3.12, uv)
 uv run pytest                               # 33 tests on synthetic data, ~2 s, no download
