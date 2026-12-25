@@ -41,13 +41,38 @@ LABELS = {
 }
 
 
-@st.cache_resource
+@st.cache_resource(show_spinner=False)
 def load_models(models_dir: Path) -> dict:
-    """The saved GLM and LightGBM bundles written by `claims-freq train`."""
+    """The saved GLM and LightGBM bundles; trains and saves them first if none exist.
+
+    Saved models are kept out of git, so a fresh deployment (e.g. Streamlit Community Cloud)
+    starts without them: it then downloads the public data and trains, exactly as
+    `claims-freq train` does, once per server start.
+    """
+    if not (models_dir / "lgbm.joblib").exists():
+        train_and_save(models_dir)
     return {
         "glm": joblib.load(models_dir / "glm.joblib"),
         "lgbm": joblib.load(models_dir / "lgbm.joblib"),
     }
+
+
+def train_and_save(models_dir: Path) -> None:
+    """Download the data, fit GLM and tuned LightGBM on the fixed train split, save them."""
+    import json
+
+    from claims_freq.cli import save_models, train_models
+    from claims_freq.config import load_config
+    from claims_freq.data import clean, load_raw, split
+
+    config = load_config()
+    with st.status("First start: training the models (about 1–2 minutes)…", expanded=True) as s:
+        st.write("Downloading the public freMTPL2freq data (678,013 policies)…")
+        train, _ = split(clean(load_raw()), test_size=config["test_size"], seed=config["seed"])
+        st.write("Training the Poisson GLM and the tuned LightGBM…")
+        params = json.loads(config["paths"]["lgbm_params"].read_text())
+        save_models(train_models(train, config["glm"]["alpha"], params), models_dir)
+        s.update(label="Models trained.", state="complete", expanded=False)
 
 
 def shap_breakdown(lgbm_bundle: dict, policy: pd.DataFrame) -> tuple[pd.DataFrame, float]:
@@ -205,9 +230,6 @@ def main() -> None:
         "Poisson GLM vs LightGBM on 678,013 French motor policies (freMTPL2freq). "
         "Predictions are expected claims per policy-year."
     )
-    if not (MODELS_DIR / "lgbm.joblib").exists():
-        st.error("No saved models found. Run `uv run claims-freq train` first, then reload.")
-        st.stop()
     models = load_models(MODELS_DIR)
     tab1, tab2 = st.tabs(["Price a policy", "Project results"])
     with tab1:
