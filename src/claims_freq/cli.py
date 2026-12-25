@@ -96,6 +96,7 @@ def main(argv: list[str] | None = None) -> None:
     exp.add_argument("--quick", action="store_true", help="2 fractions, 1 seed")
     sub.add_parser("interpret", help="SHAP and partial dependence")
     sub.add_parser("fairness", help="geography ablation")
+    sub.add_parser("app", help="interactive demo in the browser")
     args = parser.parse_args(argv)
     config = load_config(args.config) if args.config else load_config()
 
@@ -103,6 +104,12 @@ def main(argv: list[str] | None = None) -> None:
         from claims_freq.interpret import main as run
 
         return run()
+    if args.command == "app":
+        import subprocess
+        import sys
+
+        app = Path(__file__).with_name("app.py")
+        return subprocess.run([sys.executable, "-m", "streamlit", "run", str(app)], check=False)
     if args.command == "fairness":
         from claims_freq.fairness import main as run
 

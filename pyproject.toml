@@ -19,6 +19,7 @@ dependencies = [
     "pyyaml>=6.0.5",
     "scikit-learn>=1.10.0",
     "shap>=0.54.1",
+    "streamlit>=1.69.0",
     "uvicorn>=0.58.0",
 ]
 

@@ -78,3 +78,19 @@ def test_api_rejects_invalid_policy(trained, monkeypatch):
 def test_cli_requires_a_command():
     with pytest.raises(SystemExit):
         main([])
+
+
+def test_streamlit_app_renders_prediction(trained, monkeypatch):
+    from pathlib import Path
+
+    from streamlit.testing.v1 import AppTest
+
+    models_dir, _ = trained
+    monkeypatch.setenv("MODELS_DIR", str(models_dir))
+    app_file = Path(__file__).resolve().parents[1] / "src" / "claims_freq" / "app.py"
+    at = AppTest.from_file(str(app_file), default_timeout=60).run()
+    assert not at.exception
+    lgbm = next(m for m in at.metric if m.label == "LightGBM")
+    assert float(lgbm.value) > 0
+    at.sidebar.slider[0].set_value(20).run()  # driver age 20
+    assert not at.exception

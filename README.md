@@ -32,6 +32,7 @@ There is one fixed random split, 75% train (508,509) and 25% test (169,504), wit
 | Interpretation | Exact TreeSHAP, interactions, and partial dependence against the GLM relativities. | `interpret.py` |
 | Fairness | Retrain without Region, then without all geography; measure proxy strength. | `fairness.py`, `MODEL_CARD.md` |
 | Engineering | YAML config, CLI, FastAPI service, Dockerfile, GitHub Actions CI. | `cli.py`, `api.py` |
+| Demo | Streamlit app: price a policy with sliders, see both models' predictions and a SHAP breakdown of why. | `app.py` |
 
 ## Results (fixed test set)
 | Model | Test deviance ↓ | D² | Gini ↑ [95% CI] | Claims predicted / observed | Train time |
@@ -110,7 +111,7 @@ Tested on an Apple-silicon iMac.
 ### Commands
 ```bash
 uv sync                                     # install (Python 3.12, uv)
-uv run pytest                               # 33 tests on synthetic data, ~2 s, no download
+uv run pytest                               # 34 tests on synthetic data, ~2 s, no download
 uv run claims-freq train                    # downloads data once, fits and saves models/ (~20 s)
 uv run claims-freq evaluate                 # scores saved models on the test set
 uv run python -m claims_freq.evaluate       # full evaluation + bootstrap + figures (~90 s)
@@ -119,6 +120,7 @@ uv run claims-freq experiment [--quick]     # subsampling grid (~25 min; --quick
 uv run claims-freq interpret                # SHAP + partial dependence (~1 min)
 uv run claims-freq fairness                 # geography ablation (~2 min)
 
+uv run claims-freq app                      # interactive demo in the browser (after `train`)
 uv run uvicorn claims_freq.api:app --port 8000     # API: GET /health, POST /predict
 docker build -t claims-freq . && docker run -p 8000:8000 claims-freq   # after `train`
 ```
