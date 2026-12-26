@@ -6,6 +6,10 @@ gradient boosting (HistGradientBoosting and Optuna-tuned LightGBM). The project 
 subsampling study on how much data the boosted model really needs, SHAP interpretation, a
 fairness ablation, and a tested CLI, API and Docker image.
 
+**Live demo:** https://tgxm44uchyr4ludqftlynz.streamlit.app/ — price a policy with sliders,
+compare the GLM and LightGBM predictions, and see a SHAP breakdown of why. If the app has
+been asleep, the first visit retrains the models (1–2 minutes).
+
 ## Problem
 An insurer prices a policy from its **expected claim frequency** (claims per policy-year) and
 expected claim severity. This project models frequency. The target is rare (95% of policies
