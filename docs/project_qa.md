@@ -216,7 +216,7 @@ The data has no protected attributes, so I can't measure bias directly.
 
 ### 18. Did you use AI tools to write the code, and how did you check their output?
 Yes. I used Claude Code as a pair programmer for the implementation, and I set the design and
-the rules (in `CLAUDE.md`): fixed seeds, no invented numbers, tests before every commit, the
+the rules in a written instructions file: fixed seeds, no invented numbers, tests before every commit, the
 test set untouched during tuning. Checking caught real errors:
 - **Reweighting bias.** The balanced-sampling recalibration multiplied by exposure twice; a
   sanity check of predicted vs observed claims on each data split exposed it.
