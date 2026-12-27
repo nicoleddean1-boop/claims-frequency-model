@@ -130,8 +130,9 @@ docker build -t claims-freq . && docker run -p 8000:8000 claims-freq   # after `
 ```
 - **Settings:** all live in `configs/config.yaml`. Every result uses fixed seeds.
 - **CI:** each push runs ruff and pytest (`.github/workflows/ci.yml`).
-- **Docker:** the Dockerfile is written but has not been built. The development environment had
-  no network route to Debian's package servers, so test it on a local machine.
+- **Docker:** built and run on macOS (Apple silicon, Docker Desktop). The containerised API
+  returns the same prediction as the local run to every digit (0.09165… claims per year for
+  the example policy in `api.py`).
 
 ## Limits
 - **One country, one period.** These are French policies from a single year. There is no time

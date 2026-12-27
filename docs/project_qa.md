@@ -211,8 +211,8 @@ The data has no protected attributes, so I can't measure bias directly.
 - **API:** `uvicorn claims_freq.api:app`, then POST a policy to `/predict`. Pydantic rejects
   invalid inputs (e.g. driver age 12, unknown region) with HTTP 422.
 - **CI:** GitHub Actions runs ruff and pytest on each push.
-- **Docker:** the Dockerfile packages the API. It still needs a first build on a machine with
-  normal internet access.
+- **Docker:** the Dockerfile packages the API with the trained models. I built and ran it on
+  my Mac, and the container returned exactly the same prediction as the local run.
 
 ### 18. Did you use AI tools to write the code, and how did you check their output?
 Yes. I used Claude Code as a pair programmer for the implementation, and I set the design and

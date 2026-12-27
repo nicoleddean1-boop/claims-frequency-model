@@ -41,7 +41,7 @@ geography. Region alone hides little, because area and density are near-duplicat
 with no geography at all, the boosted model still beats the GLM."
 
 **Engineering and what I'd do next (20 s).**
-"It's a tested Python package with a CLI, a FastAPI endpoint, a Dockerfile and CI. Next I'd add
+"It's a tested Python package with a CLI, a FastAPI endpoint running in Docker, and CI. Next I'd add
 a severity model, monotonic constraints on bonus-malus, and a time-based validation on real
 portfolio data. For a reinsurer, the subsampling result is the practical one: it says how much
 cedent data you really need to rank a portfolio well."
