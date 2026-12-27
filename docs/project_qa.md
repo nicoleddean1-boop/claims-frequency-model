@@ -201,7 +201,7 @@ The data has no protected attributes, so I can't measure bias directly.
   differ by group after conditioning on risk.
 
 ### 17. How would someone else run and test it?
-- **Install and test:** clone, `uv sync`, then `uv run pytest`. 33 tests on synthetic data
+- **Install and test:** clone, `uv sync`, then `uv run pytest`. 34 tests on synthetic data
   check shapes, no NaNs, deviance ≥ 0, that the models beat the constant baseline, sampling
   weights, and that the API returns a positive frequency. They run in about 2 s with no
   download.

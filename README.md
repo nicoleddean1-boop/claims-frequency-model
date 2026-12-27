@@ -50,8 +50,8 @@ There is one fixed random split, 75% train (508,509) and 25% test (169,504), wit
   [0.024, 0.028], well clear of zero.
 - **Its top risk decile is priced accurately:** predicted 0.318 vs observed 0.319 claims per
   year. The GLM's top decile only reaches 0.265.
-- **All three fitted models are calibrated.** Every decile is within 8.3% of observed, about the
-  size of the Poisson noise.
+- **All three fitted models are calibrated.** LightGBM is within 5.4% of observed in every decile;
+  across all three models the worst decile is within 8.3% (the GLM), about the size of the Poisson noise.
 
 ![Lorenz curves](reports/figures/lorenz_curves.png)
 ![Calibration](reports/figures/calibration_deciles.png)
@@ -108,8 +108,7 @@ Tested on an Apple-silicon iMac.
    ```zsh
    brew install libomp
    ```
-3. **Get the code.** Either `git clone` (requires git, from Apple's Command Line Tools, and a
-   GitHub login for this private repo), or on GitHub click **Code → Download ZIP**, unzip it,
+3. **Get the code.** Either `git clone` (requires git, from Apple's Command Line Tools), or on GitHub click **Code → Download ZIP**, unzip it,
    and `cd ~/Downloads/claims-frequency-model-main`.
 
 ### Commands
